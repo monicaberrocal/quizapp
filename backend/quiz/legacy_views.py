@@ -589,7 +589,6 @@ def extraer_texto_pdf(file, id):
                     {"role": "system", "content": "He usado 5 librerías para extraer el texto de un pdf. Los 5 resultados son los siguientes. Necesito que me des un texto limpio final usando la información de las 5 extracciones. No escribas nada más que el texto limpio final. La separación entre texto y texto es: '-¿!11441165473941=(-'"},
                     {"role": "user", "content": text},
                 ],
-                temperature=0.7
             )
             respuesta += response.choices[0].message.content
         except Exception as e:

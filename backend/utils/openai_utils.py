@@ -13,7 +13,6 @@ def generate_questions(theme_text, instructions):
                 {"role": "user", "content": theme_text},
             ],
             max_tokens=60,
-            temperature=0.7
         )
         return response['choices'][0]['message']['content']
     except Exception as e:

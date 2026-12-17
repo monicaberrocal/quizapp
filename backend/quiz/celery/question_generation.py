@@ -78,7 +78,6 @@ def generate_questions_with_openai(prompt, text, client, model, accumulator=0):
                 {"role": "user", "content": text},
             ],
             # response_format={"type": "json_object"},
-            temperature=0.7
         )
         if not response.choices:
             raise ValueError("Empty response from OpenAI")

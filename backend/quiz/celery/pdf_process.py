@@ -41,7 +41,6 @@ def extract_clean_text_from_pdf(file, client, model):
                     {"role": "system", "content": prompt},
                     {"role": "user", "content": text},
                 ],
-                temperature=0
             )
             clean_text += response.choices[0].message.content
         except Exception as e:
