@@ -24,12 +24,12 @@ def send_info_email(usuario):
 
 def send_email(subject, html_content, destinataries):
     resend.api_key = RESEND_API_KEY
-    resend.Emails.send([
+    resend.Emails.send({
         "from": "GemaStudies <gemastudiesapp@gmail.com>",
         "to": destinataries,
         "subject": subject,
         "html": strip_tags(html_content)
-    ]) 
+    }) 
     
 def send_log_email(message):
     send_email("Execution error", message, [user_email])
