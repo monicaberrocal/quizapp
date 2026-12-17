@@ -584,7 +584,7 @@ def extraer_texto_pdf(file, id):
         text = '-¿!11441165473941=(-' + text_pymupdf[i] + '-¿!11441165473941=(-' + text_pdfplumber[i] + '-¿!11441165473941=(-' + text_pypdf2[i] + '-¿!11441165473941=(-' + text_pdfminer[i] + '-¿!11441165473941=(-' + text_tesseract[i]
         try:
             response = client.chat.completions.create(
-                model="gpt-3.5-turbo-0125",
+                model="gpt-6-luna",
                 messages=[
                     {"role": "system", "content": "He usado 5 librerías para extraer el texto de un pdf. Los 5 resultados son los siguientes. Necesito que me des un texto limpio final usando la información de las 5 extracciones. No escribas nada más que el texto limpio final. La separación entre texto y texto es: '-¿!11441165473941=(-'"},
                     {"role": "user", "content": text},

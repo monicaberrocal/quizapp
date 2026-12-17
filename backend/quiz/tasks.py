@@ -19,7 +19,7 @@ def process_uploaded_file_task(tema_id, file_base64, extension, user_email):
         tema = Tema.objects.get(id=tema_id)
 
         client = openai.OpenAI(api_key=settings.OPENAI_API_KEY)
-        model = "gpt-3.5-turbo"
+        model = "gpt-6-luna"
 
         file_data = base64.b64decode(file_base64)
 

@@ -7,7 +7,7 @@ def generate_questions(theme_text, instructions):
 
     try:
         response = openai.ChatCompletion.create(
-            model="gpt-3.5-turbo-0125",
+            model="gpt-6-luna",
             messages=[
                 {"role": "system", "content": instructions},
                 {"role": "user", "content": theme_text},
