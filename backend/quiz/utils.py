@@ -1,9 +1,9 @@
 import os
 from django.template.loader import render_to_string
-from django.core.mail import EmailMultiAlternatives
 from django.utils.html import strip_tags
 
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "null")
 
 def send_activation_email(request, usuario, link_activacion):
     html_content = render_to_string("quiz/registro/email/activacion.html", {
@@ -16,30 +16,23 @@ def send_activation_email(request, usuario, link_activacion):
     send_email(subject, html_content, [usuario.email])
 
 def send_info_email(usuario):
-     EmailMultiAlternatives(
-        subject="Nuevo usuario",
-        body="Se ha registrado un nuevo usuario: " + usuario.first_name + ".\nCon email: " + usuario.email,
-        from_email="gemastudiesapp@gmail.com",
-        to=["gemastudiesapp@gmail.com"],
-    ).send() 
+    destinataries = "gemastudiesapp@gmail.com"
+    subject = "Nuevo usuario"
+    html_content = "Se ha registrado un nuevo usuario: " + usuario.first_name + ".\nCon email: " + usuario.email
+    send_email(subject, html_content, destinataries)
+     
 
 def send_email(subject, html_content, destinataries):
-    email = EmailMultiAlternatives(
-        subject=subject,
-        body=strip_tags(html_content),
-        from_email="gemastudiesapp@gmail.com",
-        to=destinataries,
-    )
-    email.attach_alternative(html_content, "text/html")
-    email.send()
+    resend.api_key = RESEND_API_KEY
+    resend.Emails.send([
+        "from": "GemaStudies <gemastudiesapp@gmail.com>",
+        "to": destinataries,
+        "subject": subject,
+        "html": strip_tags(html_content)
+    ]) 
     
 def send_log_email(message):
-    EmailMultiAlternatives(
-        subject="Execution error",
-        body=message,
-        from_email="gemastudiesapp@gmail.com",
-        to=["gemastudiesapp@gmail.com"],
-    ).send()
+    send_email("Execution error", message, [user_email])
     
 def send_error_email(tema_name, user_email, asignatura_name):
     html_content = render_to_string("quiz/error_questions_generation.html", {
